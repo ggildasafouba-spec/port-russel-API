@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tableau de bord</title>
+</head>
+<body>
+  <h1>Tableau de bord</h1>
+
+  <nav>
+    <a href="/catways">Catways</a> |
+    <a href="/users/">Utilisateurs</a> |
+    <a href="/api-docs">Documentation API</a> |
+    <a href="/logout">Se déconnecter</a>
+  </nav>
+
+  <hr />
+
+  <p><strong>Utilisateur connecté :</strong> <%= user.username %> — <%= user.email %></p>
+  <p><strong>Date du jour :</strong> <%= new Date(today).toLocaleDateString("fr-FR") %></p>
+
+  <h2>Réservations en cours</h2>
+  <% if (!currentReservations.length) { %>
+    <p>Aucune réservation en cours.</p>
+  <% } else { %>
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>Catway</th>
+          <th>Client</th>
+          <th>Bateau</th>
+          <th>Début</th>
+          <th>Fin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% currentReservations.forEach(r => { %>
+          <tr>
+            <td><%= r.catwayNumber %></td>
+            <td><%= r.clientName %></td>
+            <td><%= r.boatName %></td>
+            <td><%= new Date(r.startDate).toLocaleDateString("fr-FR") %></td>
+            <td><%= new Date(r.endDate).toLocaleDateString("fr-FR") %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+
+  <p style="margin-top:20px;">
+    Pour gérer les réservations : ouvre un catway puis clique “Gérer réservations”.
+  </p>
+</body>
+</html>

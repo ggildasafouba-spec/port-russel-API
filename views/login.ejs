@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Port Russell - Connexion</title>
+</head>
+<body>
+  <h1>Port de Plaisance Russell</h1>
+
+  <p>Application de gestion des réservations de catways (API privée + interface simple).</p>
+
+  <% if (error) { %>
+    <p style="color:red;"><%= error %></p>
+  <% } %>
+
+  <h2>Connexion</h2>
+  <form method="POST" action="/login" accept-charset="utf-8">
+    <label>Email</label><br />
+    <input type="email" name="email" required /><br /><br />
+
+    <label>Mot de passe</label><br />
+    <input type="password" name="password" required /><br /><br />
+
+    <button type="submit">Se connecter</button>
+  </form>
+
+  <p><a href="/api-docs">Documentation API</a></p>
+</body>
+</html>

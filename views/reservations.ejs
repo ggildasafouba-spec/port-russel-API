@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Réservations</title>
+</head>
+<body>
+  <h1>Gestion des réservations — Catway <%= catwayNumber %></h1>
+
+  <nav>
+    <a href="/dashboard">Dashboard</a> |
+    <a href="/catways">Catways</a> |
+    <a href="/api-docs">Documentation API</a> |
+    <a href="/logout">Se déconnecter</a>
+  </nav>
+
+  <hr />
+
+  <% if (error) { %>
+    <p style="color:red;"><%= error %></p>
+  <% } %>
+
+  <h2>Créer une réservation</h2>
+  <form method="POST" action="/catways/<%= catwayNumber %>/reservations">
+    <label>Client</label><br />
+    <input type="text" name="clientName" required /><br /><br />
+
+    <label>Bateau</label><br />
+    <input type="text" name="boatName" required /><br /><br />
+
+    <label>Début</label><br />
+    <input type="date" name="startDate" required /><br /><br />
+
+    <label>Fin</label><br />
+    <input type="date" name="endDate" required /><br /><br />
+
+    <button type="submit">Créer</button>
+  </form>
+
+  <h2>Liste</h2>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>Client</th>
+        <th>Bateau</th>
+        <th>Début</th>
+        <th>Fin</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% reservations.forEach(r => { %>
+        <tr>
+          <td><%= r.clientName %></td>
+          <td><%= r.boatName %></td>
+          <td><%= new Date(r.startDate).toLocaleDateString("fr-FR") %></td>
+          <td><%= new Date(r.endDate).toLocaleDateString("fr-FR") %></td>
+          <td>
+            <form method="POST" action="/catways/<%= catwayNumber %>/reservations?_method=PUT" style="display:inline;">
+              <input type="hidden" name="reservationId" value="<%= r._id %>" />
+              <input type="text" name="clientName" placeholder="Client" />
+              <input type="text" name="boatName" placeholder="Bateau" />
+              <input type="date" name="startDate" />
+              <input type="date" name="endDate" />
+              <button type="submit">Modifier</button>
+            </form>
+
+            <form method="POST" action="/catway/<%= catwayNumber %>/reservations/<%= r._id %>?_method=DELETE" style="display:inline;">
+              <button type="submit">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>

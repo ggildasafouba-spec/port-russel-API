@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Catways</title>
+</head>
+<body>
+  <h1>Gestion des catways</h1>
+
+  <nav>
+    <a href="/dashboard">Dashboard</a> |
+    <a href="/users/">Utilisateurs</a> |
+    <a href="/api-docs">Documentation API</a> |
+    <a href="/logout">Se déconnecter</a>
+  </nav>
+
+  <hr />
+
+  <% if (error) { %>
+    <p style="color:red;"><%= error %></p>
+  <% } %>
+
+  <h2>Créer un catway</h2>
+  <form method="POST" action="/catways">
+    <label>Numéro (unique)</label><br />
+    <input type="number" name="catwayNumber" min="1" required /><br /><br />
+
+    <label>Type</label><br />
+    <select name="catwayType" required>
+      <option value="long">long</option>
+      <option value="short">short</option>
+    </select><br /><br />
+
+    <label>État (description)</label><br />
+    <input type="text" name="catwayState" required /><br /><br />
+
+    <button type="submit">Créer</button>
+  </form>
+
+  <h2>Liste des catways</h2>
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr>
+        <th>Numéro</th>
+        <th>Type</th>
+        <th>État</th>
+        <th>Actions</th>
+        <th>Réservations</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% catways.forEach(c => { %>
+        <tr>
+          <td><%= c.catwayNumber %></td>
+          <td><%= c.catwayType %></td>
+          <td><%= c.catwayState %></td>
+          <td>
+            <form method="POST" action="/catways/<%= c.catwayNumber %>?_method=PUT" style="display:inline;">
+              <input type="text" name="catwayState" placeholder="Nouvel état" required />
+              <button type="submit">Modifier état</button>
+            </form>
+
+            <form method="POST" action="/catways/<%= c.catwayNumber %>?_method=DELETE" style="display:inline;">
+              <button type="submit">Supprimer</button>
+            </form>
+          </td>
+          <td>
+            <a href="/catways/<%= c.catwayNumber %>/reservations">Gérer réservations</a>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>
